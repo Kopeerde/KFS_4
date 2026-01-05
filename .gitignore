@@ -1,0 +1,6 @@
+.obj/
+.objnasm/
+.vscode/
+iso/
+kfs4.bin
+kfs4.iso
