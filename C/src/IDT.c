@@ -12,9 +12,10 @@ static idt_entry_t idt[IDT_MAX_DESCRIPTORS]; // Create an array of IDT entries; 
 static bool vectors[IDT_MAX_DESCRIPTORS];
 
 
-void exception_handler()
+void exception_handler(int sig)
 {
-	__asm__ volatile ("cli; hlt"); // Completely hangs the computer
+	ft_printk("%d", sig);
+	//__asm__ volatile ("cli; hlt"); // Completely hangs the computer
 }
 
 

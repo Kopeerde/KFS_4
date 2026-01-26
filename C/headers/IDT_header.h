@@ -19,7 +19,7 @@ typedef struct { // Structure IDTR pour du 32 bits
 
 
 //__attribute__((noreturn))
-void exception_handler(void);
+void exception_handler(int sig);
 
 void idt_set_descriptor(uint8_t vector, void* isr, uint8_t flags);
 void idt_init(void);
