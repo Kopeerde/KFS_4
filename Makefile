@@ -41,8 +41,8 @@ DEP_PATH    = .dep/
 OBJNASM_PATH= .objnasm/
 
 
-SRC     =   main.c  printk.c utils.c kernel.c input.c print_message.c init.c GDT.c IDT.c commandes.c
-NASM    =   boot.asm nasm_utils.asm GDT.asm IDT.asm
+SRC     =   main.c  printk.c utils.c kernel.c input.c print_message.c init.c GDT.c IDT.c commandes.c IRQ.c
+NASM    =   boot.asm nasm_utils.asm GDT.asm IDT.asm 
 
 OBJ     =   $(SRC:.c=.o)
 OBJS    =   $(addprefix $(OBJ_PATH), $(OBJ))

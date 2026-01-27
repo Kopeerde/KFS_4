@@ -76,3 +76,6 @@ void    init_all_profil();
 
 // commandes.c
 void	check_cmd();
+
+// IRQ.c
+void keyboard_irq_handler();

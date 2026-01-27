@@ -126,3 +126,8 @@ void term_write_str(const char* str)
 { 
 	term_write(str, ft_strlen(str)); 
 }
+
+
+
+
+// Dispatcher IRQ
