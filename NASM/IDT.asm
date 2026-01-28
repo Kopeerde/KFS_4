@@ -67,22 +67,32 @@ isr_no_err 28
 isr_no_err 29
 isr_err    30
 isr_no_err 31
-isr_stub_32: jmp irq0
-isr_stub_33: jmp irq1
-isr_stub_34: jmp irq2
-isr_stub_35: jmp irq3
-isr_stub_36: jmp irq4
-isr_stub_37: jmp irq5
-isr_stub_38: jmp irq6
-isr_stub_39: jmp irq7
-isr_stub_40: jmp irq8
-isr_stub_41: jmp irq9
-isr_stub_42: jmp irq10
-isr_stub_43: jmp irq11
-isr_stub_44: jmp irq12
-isr_stub_45: jmp irq13
-isr_stub_46: jmp irq14
-isr_stub_47: jmp irq15
+
+%assign i 32
+%assign j 0
+%rep 16
+    isr_stub_%+i: jmp irq%+j
+%assign i i+1
+%assign j j+1
+%endrep
+
+
+;isr_stub_32: jmp irq0
+;isr_stub_33: jmp irq1
+;isr_stub_34: jmp irq2
+;isr_stub_35: jmp irq3
+;isr_stub_36: jmp irq4
+;isr_stub_37: jmp irq5
+;isr_stub_38: jmp irq6
+;isr_stub_39: jmp irq7
+;isr_stub_40: jmp irq8
+;isr_stub_41: jmp irq9
+;isr_stub_42: jmp irq10
+;isr_stub_43: jmp irq11
+;isr_stub_44: jmp irq12
+;isr_stub_45: jmp irq13
+;isr_stub_46: jmp irq14
+;isr_stub_47: jmp irq15
 
 
 ; IRQs 32-47
