@@ -24,7 +24,7 @@ white = /bin/echo -e "\x1b[37m$1\x1b[0m"
 #########################
 
 
-NAME = kfs2
+NAME = kfs4
 
 
 CC          = gcc
@@ -41,8 +41,8 @@ DEP_PATH    = .dep/
 OBJNASM_PATH= .objnasm/
 
 
-SRC     =   main.c  printk.c utils.c kernel.c input.c print_message.c init.c GDT.c IDT.c commandes.c
-NASM    =   boot.asm nasm_utils.asm GDT.asm IDT.asm
+SRC     =   main.c  printk.c utils.c kernel.c input.c print_message.c init.c GDT.c IDT.c commandes.c panic.c signal.c
+NASM    =   boot.asm nasm_utils.asm GDT.asm IDT.asm panic.asm
 
 OBJ     =   $(SRC:.c=.o)
 OBJS    =   $(addprefix $(OBJ_PATH), $(OBJ))

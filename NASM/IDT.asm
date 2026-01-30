@@ -3,36 +3,36 @@ extern exception_handler  ; Ta fonction C
 
 %macro isr_no_err 1
 isr_stub_%1:
-    cli
-    push byte 0
-    push byte %1
-    jmp isr_common
+	cli
+	push byte 0
+	push byte %1
+	jmp isr_common
 %endmacro
 
 %macro isr_err 1
 isr_stub_%1:
-    cli
-    push byte %1
-    jmp isr_common
+	cli
+	push byte %1
+	jmp isr_common
 %endmacro
 
 %macro irq_stub 1
 irq%1:
-    cli
-    push byte 0
-    push byte (32 + %1)
-    jmp isr_common
+	cli
+	push byte 0
+	push byte (32 + %1)
+	jmp isr_common
 %endmacro
 
 isr_common:
-    pusha
-    mov eax, [esp + 32]  ; IRQ num
-    push eax
-    call exception_handler
-    add esp, 4
-    popa
-    add esp, 8           ; Clean pushes
-    iret
+	pusha
+	mov eax, [esp + 32]  ; IRQ num
+	push eax
+	call exception_handler
+	add esp, 4
+	popa
+	add esp, 8           ; Clean pushes
+	iret
 
 ; Exceptions 0-31
 isr_no_err 0
@@ -71,7 +71,7 @@ isr_no_err 31
 %assign i 32
 %assign j 0
 %rep 16
-    isr_stub_%+i: jmp irq%+j
+	isr_stub_%+i: jmp irq%+j
 %assign i i+1
 %assign j j+1
 %endrep
@@ -120,6 +120,6 @@ global isr_stub_table
 isr_stub_table:
 %assign i 0
 %rep 48
-    dd isr_stub_%+i
+	dd isr_stub_%+i
 %assign i i+1
 %endrep

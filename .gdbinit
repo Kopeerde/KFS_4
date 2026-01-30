@@ -1,2 +1,2 @@
 target remote localhost:1234
-file kfs2.bin
+file kfs4.bin

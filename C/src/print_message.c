@@ -1,8 +1,8 @@
 #include "../headers/header.h"
 
-extern uint8_t terminal_color;
+extern uint8_t	terminal_color;
 
-void print_open_message(){
+void	print_open_message(){
 	ft_printk(" ____ ____ ____ ____ ____ ____ \n");
 	ft_printk("||K |||F |||S |||  |||4 |||2 ||\n");
 	ft_printk("||__|||__|||__|||__|||__|||__||\n");

@@ -4,10 +4,10 @@
 #include "../headers/GDT_header.h"
 
 
-gdt gdt_content[GDT_ENTRIES];
-struct GDT_ptr *gdt_ptr = (struct GDT_ptr *) 0x00000800; // Information de osdev
+gdt	gdt_content[GDT_ENTRIES];
+struct GDT_ptr	*gdt_ptr = (struct GDT_ptr *) 0x00000800; // Information de osdev
 
-static void create_descriptor(uint32_t id, uint32_t base, uint32_t limit, uint8_t access, uint16_t flag)
+static void	create_descriptor(uint32_t id, uint32_t base, uint32_t limit, uint8_t access, uint16_t flag)
 {
 	(void) flag;
 
@@ -16,10 +16,10 @@ static void create_descriptor(uint32_t id, uint32_t base, uint32_t limit, uint8_
 	gdt_content[id].base_mid = (base >> 16) & 0xFF;
 	gdt_content[id].base_high = (base >> 16) & 0xFF;
 	gdt_content[id].access = access;
-    gdt_content[id].flags = ((limit >> 16) & 0x0F) | 0xC0;
+	gdt_content[id].flags = ((limit >> 16) & 0x0F) | 0xC0;
 }
 
-int GDT_init(void)
+int	GDT_init(void)
 {
 	gdt_ptr->limit = (sizeof(gdt) * GDT_ENTRIES) - 1;
 	gdt_ptr->base = (uint32_t) &gdt_content;

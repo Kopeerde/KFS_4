@@ -6,30 +6,30 @@ CHECKSUM equ -(MAGIC + MBFLAGS)
 
 ; Header Multiboot, aligné 4 octets, placé au début du binaire
 section .multiboot
-    align 4
-    dd MAGIC
-    dd MBFLAGS
-    dd CHECKSUM
+	align 4
+	dd MAGIC
+	dd MBFLAGS
+	dd CHECKSUM
 
 
 section .bss
-    align 16
+	align 16
 stack_bottom:
-    resb 16384            ; réserve 16 Ko pour la pile
+	resb 16384            ; réserve 16 Ko pour la pile
 stack_top:
 
 
 section .text
-    global _start
-    extern kernel_main
-    extern gdtr
+	global _start
+	extern kernel_main
+	extern gdtr
 
 
 _start:
-    mov esp, stack_top     ; Initialise la pile
-    cli
-    mov esp, stack_top
-    call kernel_main       ; Appel du noyau en C
+	mov esp, stack_top     ; Initialise la pile
+	cli
+	mov esp, stack_top
+	call kernel_main       ; Appel du noyau en C
 
 
 PModeMain:
@@ -37,6 +37,6 @@ PModeMain:
 
 
 .hang:
-    hlt                    ; Stoppe le processeur en attendant interruption
-    jmp .hang              ; Boucle infinie
+	hlt                    ; Stoppe le processeur en attendant interruption
+	jmp .hang              ; Boucle infinie
 

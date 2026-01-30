@@ -9,12 +9,12 @@ extern uint16_t		profile_buffers[NUM_PROFILES][VGA_WIDTH * VGA_HEIGHT];
 extern size_t		terminal_column[NUM_PROFILES];
 extern uint8_t		terminal_color;
 
-extern gdt gdt_content[GDT_ENTRIES];
+extern gdt	gdt_content[GDT_ENTRIES];
 
-static void reboot() {
+static void	reboot() {
 	ft_printk("\nSystem reboot\n");
-    outb(0x64, 0xFE);
-    while(1) { 
+	outb(0x64, 0xFE);
+	while(1) { 
 		__asm__ volatile ("hlt"); 
 	}
 }
@@ -40,7 +40,7 @@ static void	print_gdt(){
 	}
 }
 
-static void clear(){
+static void	clear(){
 	terminal_color = vga_entry_color(VGA_COLOR_LIGHT_GREY, VGA_COLOR_BLACK);
 	for (size_t y = 0; y < VGA_HEIGHT; y++)
 		for (size_t x = 0; x < VGA_WIDTH; x++)
@@ -53,7 +53,7 @@ static void clear(){
 	ft_memcpy(profile_buffers[activ_user], terminal_buffer, VGA_WIDTH * VGA_HEIGHT * sizeof(uint16_t));
 }
 
-static void set_color(){
+static void	set_color(){
 	size_t	color;
 	size_t	pos;
 	char	car;
@@ -96,7 +96,7 @@ static void	div_zero(){
 }
 
 
-static void echo(){
+static void	echo(){
 	size_t	start = 6 + 5 + (VGA_WIDTH * (terminal_row[activ_user]));
 	size_t	end = start + 67;
 

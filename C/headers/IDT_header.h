@@ -14,12 +14,10 @@ typedef struct {
     uint32_t base;
 } __attribute__((packed)) idtr_t;
 
-// __attribute__((noreturn))
 void exception_handler();
 
 extern void* isr_stub_table[];
-//static idtr_t idtr;
-//__attribute__((aligned(16))) static idt_entry_t idt[IDT_MAX_DESCRIPTORS];
-//static bool vectors[IDT_MAX_DESCRIPTORS];
+extern void clear_all_regs(void);
+extern void kernel_panic(const char* msg);
 
 void idt_init();
